@@ -108,7 +108,7 @@ Oxlint gives a plugin's diagnostic one line: no help text, no docs URL. A bare "
 
 ## How this was built
 
-I designed this project: its scope, how it scores and what its hints and checker do are set out in the decision records in [`docs/decisions/`](docs/decisions/) and the specs in [`docs/specs/`](docs/specs/). Coding agents (Claude Code) implemented it in pull requests; I read the diffs and approved each merge. The commits credit the agent as a co-author.
+I designed this project and made the calls recorded in its decision records ([`docs/decisions/`](docs/decisions/)). Coding agents (Claude Code) implemented it in pull requests, and I stepped in where a design decision was needed. The commits credit the agent as a co-author.
 
 ## Development
 
