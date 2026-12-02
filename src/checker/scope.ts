@@ -1,6 +1,7 @@
 // Which diagnostics a change is responsible for. See "What it reports" in
 // docs/specs/scoped-checker.md.
 import { readFileSync } from "node:fs";
+import { TOO_COMPLEX_PATTERN } from "../message.ts";
 import { touches, type Lines } from "./changes.ts";
 import type { Diagnostic } from "./oxlint.ts";
 
@@ -18,10 +19,6 @@ export interface Parsed {
 	target: Span;
 }
 
-// The label is free text, so the span is the last `at line(s)` before the stable part.
-const MESSAGE =
-	/^.* at lines? (\d+)(?:-(\d+))? has cognitive complexity \d+, over the max of \d+; main contributors: .*?; fix: (.*)\.$/;
-
 // Every fix names its target first: `move lines 19-22 …`, `invert the 'if' at line 3 …`.
 const POSITION = /\blines? (\d+)(?:-(\d+))?/;
 
@@ -35,7 +32,7 @@ function span(first: string, last: string | undefined): Span {
 
 /** The spans in a `cognitive-complexity` message, or undefined for any other message. */
 export function parseMessage(message: string): Parsed | undefined {
-	const [, first, last, fix] = MESSAGE.exec(message) ?? [];
+	const { first, last, fix } = TOO_COMPLEX_PATTERN.exec(message)?.groups ?? {};
 
 	if (first === undefined || fix === undefined) {
 		return undefined;

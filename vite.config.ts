@@ -27,6 +27,9 @@ export default defineConfig({
 	pack: {
 		entry: ["src/index.ts", "src/recommended.ts", "src/checker/cli.ts"],
 		deps: { resolveDepSubpath: true },
+		// Code the plugin and the checker share (the message format) goes in a chunk with a
+		// stable name, which `scripts/check-package.mjs` lists.
+		outputOptions: { chunkFileNames: "[name].mjs" },
 		dts: {
 			generator: "tsgo",
 		},

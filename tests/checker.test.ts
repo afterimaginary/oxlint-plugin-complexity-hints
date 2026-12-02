@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, test } from "vite-plus/test";
 import { parseMessage } from "../src/checker/scope.ts";
+import { TOO_COMPLEX } from "../src/message.ts";
 
 const root = join(import.meta.dirname, "..");
 const cli = join(root, "src/checker/cli.ts");
@@ -461,6 +462,27 @@ describe("when the check can't run", () => {
 		});
 	});
 
+	test("on the base branch with nothing changed since HEAD, until --base names an earlier commit", () => {
+		const repo = repository({ "a.js": BUSY });
+
+		repo.git("checkout", "-q", "main");
+
+		repo.edit("a.js", "seen.push(x);", "seen.push(x + 1);");
+
+		repo.git("commit", "-qam", "change");
+
+		expect(run(repo.dir)).toMatchObject({
+			status: 2,
+			stderr: expect.stringContaining("no change to check; pass --base"),
+		});
+
+		expect(run(repo.dir, ["--base", "HEAD~1"])).toMatchObject({ status: 1 });
+
+		repo.edit("a.js", "const seen = [];", "const seen = [0];");
+
+		expect(run(repo.dir).status).toBe(0);
+	});
+
 	test("with a path outside the repository", () => {
 		const repo = repository({ "a.js": BUSY });
 
@@ -652,6 +674,24 @@ describe("reading the rule's message", () => {
 		expect(parseMessage(message("Function 'f'", fix))).toEqual({
 			function: { first: 10, last: 40 },
 			target: { first, last },
+		});
+	});
+
+	test("the rule's own template, filled in, reads back", () => {
+		const data: Record<string, string> = {
+			label: "Function 'f'",
+			lines: "lines 10-40",
+			total: "20",
+			max: "15",
+			contributors: "'if' at line 12 (+3, nested 2 deep)",
+			fix: "move line 30 into a new function; this one drops to 9 and the new one scores 7",
+		};
+
+		expect(
+			parseMessage(TOO_COMPLEX.replace(/\{\{(\w+)\}\}/g, (_, key: string) => data[key]!)),
+		).toEqual({
+			function: { first: 10, last: 40 },
+			target: { first: 30, last: 30 },
 		});
 	});
 
