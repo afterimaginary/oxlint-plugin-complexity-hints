@@ -30,7 +30,8 @@ the diagnostics the change is responsible for.
                    tool call changed, read from the hook's input on stdin, and print to
                    stderr
 
-Exits 0 when nothing blocks, 1 when something does, and 2 when the check can't run. As a
+Exits 0 when nothing blocks, 1 when something does, and 2 when the check can't run,
+including when HEAD is the default base and nothing has changed. As a
 hook, exits 2 when something blocks, so Claude Code shows it to the agent, and 1 when the
 check can't run, so it shows the user an error without blocking the agent.`;
 

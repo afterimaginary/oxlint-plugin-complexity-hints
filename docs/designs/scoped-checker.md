@@ -7,7 +7,7 @@ How `complexity-hints` works. What it does is specified in [`docs/specs/scoped-c
 `src/checker/cli.ts` is the bin. For one run it:
 
 1. finds the repository root and the base, and lists the changed lines (`changes.ts`);
-2. keeps the changed files Oxlint lints, narrowed to the paths given, if any, and stops if none are left, as a setup error when no `--base` was given and the base is `HEAD` with a clean working tree;
+2. keeps the changed files Oxlint lints, narrowed to the paths given, if any, and stops if none are left, as a setup error when no `--base` was given, it isn't run as a hook, and the base is `HEAD` with a clean working tree;
 3. finds and runs the project's Oxlint on them for its JSON report (`oxlint.ts`);
 4. sorts each file's diagnostics into blocks and notes (`scope.ts`);
 5. prints them and exits with the result.

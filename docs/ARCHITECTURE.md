@@ -4,17 +4,17 @@ oxlint-plugin-complexity-hints is an Oxlint JS plugin, published as an ES module
 
 ## Layout
 
-| Path               | Contents                                                                                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/`             | Plugin source. Imports the plugin API from `@oxlint/plugins` so the package works in plain Oxlint.                                                          |
-| `tests/`           | Vitest suites, run with `vp test`.                                                                                                                          |
-| `docs/rules/`      | User docs for each rule, linked from the README. The specs in `docs/specs/` are the exact rules.                                                            |
-| `docs/setup.md`    | User guide to configuring the rule and setting up the checker for an agent, linked from the README's quick start.                                           |
-| `docs/process/`    | Notes for the agents working on this repository: the project's state and tooling gotchas. Not user documentation.                                           |
-| `install.md`       | Setup instructions for a coding agent to follow in a user's project, in the [install.md](https://installmd.org) format, linked from the top of the README.  |
-| `scripts/`         | Checks on the built package, run by `verify`: its contents and a load on the Node floor. Also the hint evaluation and the strategy simulation, run by hand. |
-| `dist/`            | Build output from `vp pack`. Not committed.                                                                                                                 |
-| `recommended.json` | The preset for `.oxlintrc.json`, written by `vp pack`. Not committed.                                                                                       |
+| Path               | Contents                                                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`             | Plugin source. Imports the plugin API from `@oxlint/plugins` so the package works in plain Oxlint.                                                            |
+| `tests/`           | Vitest suites, run with `vp test`.                                                                                                                            |
+| `docs/rules/`      | User docs for each rule, linked from the README. The specs in `docs/specs/` are the exact rules.                                                              |
+| `docs/setup.md`    | User guide to configuring the rule and setting up the checker for an agent, linked from the README's quick start.                                             |
+| `docs/process/`    | Notes for the agents working on this repository: the project's state and tooling gotchas. Not user documentation.                                             |
+| `install.md`       | Setup instructions for a coding agent to follow in a user's project, in the [install.md](https://installmd.org) format, linked from the README's quick start. |
+| `scripts/`         | Checks on the built package, run by `verify`: its contents and a load on the Node floor. Also the hint evaluation and the strategy simulation, run by hand.   |
+| `dist/`            | Build output from `vp pack`. Not committed.                                                                                                                   |
+| `recommended.json` | The preset for `.oxlintrc.json`, written by `vp pack`. Not committed.                                                                                         |
 
 ## Plugin
 

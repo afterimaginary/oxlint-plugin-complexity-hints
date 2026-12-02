@@ -21,7 +21,7 @@ The project has launched: the repository is public, `main` requires `verify`, an
 
 ## Recently Done
 
-- 0.1.1: a small published declaration, the rule's message template shared with the checker, `complexity-hints` exiting 2 on the default branch with nothing to check, a shorter README with `docs/setup.md`, and agent notes moved to `docs/process/`
+- After 0.1.0: a small published declaration, the rule's message template shared with the checker, `complexity-hints` exiting 2 on the default branch with nothing to check, a shorter README with `docs/setup.md`, and agent notes moved to `docs/process/`
 - 0.1.0 released to npm, staged by CI through trusted publishing and approved with 2FA (#19)
 - Repository public, with private vulnerability reporting, secret scanning and `verify` required on `main` (#20)
 - The Claude Code hook is now one command, `complexity-hints --claude-code-hook`, and `install.md` walks an agent through setting everything up, linked from the top of the README
