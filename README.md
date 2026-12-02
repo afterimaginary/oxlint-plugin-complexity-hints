@@ -106,10 +106,6 @@ Oxlint gives a plugin's diagnostic one line: no help text, no docs URL. A bare "
 - **The agent setup targets Claude Code.** The hook and the instructions in the [setup guide](docs/setup.md#for-agents) are tested only with Claude Code.
 - **Oxlint's JS plugin API is in alpha.** Oxlint's [JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins.html) are under active development and not subject to semver, so an Oxlint upgrade can break the plugin before a fix ships here.
 
-## How this was built
-
-I designed this project and made the calls recorded in its decision records ([`docs/decisions/`](docs/decisions/)). Coding agents (Claude Code) implemented it in pull requests, and I stepped in where a design decision was needed. The commits credit the agent as a co-author.
-
 ## Development
 
 Requires [Vite+](https://viteplus.dev) (`vp`).
