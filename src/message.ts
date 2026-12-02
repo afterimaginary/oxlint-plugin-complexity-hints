@@ -18,11 +18,21 @@ const FIELDS: Record<string, string> = {
 	fix: "(?<fix>.*)",
 };
 
+function field(name: string): string {
+	const pattern = FIELDS[name];
+
+	if (pattern === undefined) {
+		throw new Error(`no pattern for the message placeholder {{${name}}}`);
+	}
+
+	return pattern;
+}
+
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 /** Matches a message the template produced, capturing the function's lines and the fix. */
 export const TOO_COMPLEX_PATTERN = new RegExp(
 	`^${TOO_COMPLEX.split(/\{\{(\w+)\}\}/)
-		.map((part, index) => (index % 2 === 0 ? escape(part) : FIELDS[part]))
+		.map((part, index) => (index % 2 === 0 ? escape(part) : field(part)))
 		.join("")}$`,
 );

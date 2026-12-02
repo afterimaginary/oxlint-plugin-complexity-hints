@@ -24,7 +24,7 @@ The change is every line that differs between the base and the working tree, sta
 
 - **The base** is the merge base of `HEAD` and the default branch. The default branch is `origin/HEAD` when it is set, or else a local `main` or `master`. With `--base <ref>`, it is the merge base of `HEAD` and `<ref>`.
 - **No base, no check.** When there is no default branch or no merge base, as on a shallow CI checkout, the checker exits 2 and asks for `--base`. It never falls back to checking less.
-- **No change, no pass.** Without `--base`, when the base is `HEAD` itself and the working tree matches it, as on the default branch right after a commit, there is nothing to check, so the checker exits 2 and asks for `--base` rather than passing silently. Uncommitted changes on the default branch are checked as usual, and with `--base` an empty change passes.
+- **No change, no pass.** Without `--base`, when the base is `HEAD` itself and the working tree matches it, as on the default branch right after a commit or on a new branch with nothing on it yet, there is nothing to check, so the checker exits 2 and asks for `--base` rather than passing silently. Uncommitted changes on the default branch are checked as usual. With `--base`, or as a hook, an empty change passes.
 - **A deletion** with nothing added in its place touches the lines just before and after it.
 - **A deleted file** has nothing to check.
 - **A renamed file** counts only for the lines that changed in it.

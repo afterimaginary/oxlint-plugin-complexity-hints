@@ -105,12 +105,13 @@ function line(diagnostic: Diagnostic, path: string, kind: string): string {
 
 /**
  * On the default branch right after a commit, the default base is HEAD itself: passing
- * silently would hide that there was nothing to check. A `--base` the user named stands.
+ * silently would hide that there was nothing to check. A `--base` the user named stands,
+ * and a hook, which runs after every edit, passes.
  */
-function requireChange(root: string, base: string, named: string | undefined): void {
-	if (named === undefined && isUnchangedHead(root, base)) {
+function requireChange(root: string, base: string, values: Options): void {
+	if (values.base === undefined && !values["claude-code-hook"] && isUnchangedHead(root, base)) {
 		throw new SetupError(
-			"on the default branch with nothing changed since HEAD, so there is no change to check; pass --base <ref> to compare against an earlier commit",
+			"HEAD is the merge base with the default branch and nothing has changed since, as on the default branch right after a commit, so there is no change to check; pass --base <ref> to compare against an earlier commit",
 		);
 	}
 }
@@ -135,7 +136,7 @@ function check(values: Options, paths: string[], cwd: string, print: (line: stri
 	);
 
 	if (files.length === 0) {
-		requireChange(root, base, values.base);
+		requireChange(root, base, values);
 
 		return 0;
 	}

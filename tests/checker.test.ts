@@ -478,6 +478,10 @@ describe("when the check can't run", () => {
 
 		expect(run(repo.dir, ["--base", "HEAD~1"])).toMatchObject({ status: 1 });
 
+		repo.git("checkout", "-qb", "fresh");
+
+		expect(run(repo.dir).status).toBe(2);
+
 		repo.edit("a.js", "const seen = [];", "const seen = [0];");
 
 		expect(run(repo.dir).status).toBe(0);
