@@ -54,12 +54,12 @@ beforeAll(() => {
 		'{ "extends": ["./node_modules/oxlint-plugin-complexity-hints/recommended.json"] }\n',
 	);
 
-	// The aliased form, taken from the README so the two can't drift apart.
+	// The aliased form, taken from the setup guide so the two can't drift apart.
 	const aliased = [
-		...readFileSync(join(root, "README.md"), "utf8").matchAll(/^```json\n([\s\S]*?)^```$/gm),
+		...readFileSync(join(root, "docs/setup.md"), "utf8").matchAll(/^```json\n([\s\S]*?)^```$/gm),
 	].find(([, body]) => body!.includes('"specifier"'));
 
-	expect(aliased, "README has no aliased jsPlugins example").toBeDefined();
+	expect(aliased, "docs/setup.md has no aliased jsPlugins example").toBeDefined();
 
 	writeFileSync(join(project, "aliased.json"), aliased![1]!);
 

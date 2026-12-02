@@ -82,7 +82,7 @@ Everything goes to stdout. Errors about the setup go to stderr.
 
 ## Claude Code hook
 
-With `--claude-code-hook`, the checker runs as a Claude Code `PostToolUse` hook, as the README's [For agents](../../README.md#for-agents) section sets it up:
+With `--claude-code-hook`, the checker runs as a Claude Code `PostToolUse` hook, as the setup guide's [For agents](../setup.md#for-agents) section sets it up:
 
 - **Input.** It reads the hook's JSON input from stdin. The files are `tool_input.file_path` for an `Edit` or `Write` call, or else `tool_response.bashEditDiff.changedFiles`, the files a `Bash` command changed, when Claude Code recorded them.
 - **Scope.** Only files inside the project, `CLAUDE_PROJECT_DIR` or else the current directory, are checked, as if given as paths. A relative path is taken from the project's directory, and the project's directory itself doesn't count as a file. The check runs from the project's directory, so `--oxlint` runs from there too. With none, it exits 0 without running Git or Oxlint, so a call that changed no project file costs nothing.

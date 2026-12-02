@@ -9,6 +9,8 @@ oxlint-plugin-complexity-hints is an Oxlint JS plugin, published as an ES module
 | `src/`             | Plugin source. Imports the plugin API from `@oxlint/plugins` so the package works in plain Oxlint.                                                          |
 | `tests/`           | Vitest suites, run with `vp test`.                                                                                                                          |
 | `docs/rules/`      | User docs for each rule, linked from the README. The specs in `docs/specs/` are the exact rules.                                                            |
+| `docs/setup.md`    | User guide to configuring the rule and setting up the checker for an agent, linked from the README's quick start.                                           |
+| `docs/process/`    | Notes for the agents working on this repository: the project's state and tooling gotchas. Not user documentation.                                           |
 | `install.md`       | Setup instructions for a coding agent to follow in a user's project, in the [install.md](https://installmd.org) format, linked from the top of the README.  |
 | `scripts/`         | Checks on the built package, run by `verify`: its contents and a load on the Node floor. Also the hint evaluation and the strategy simulation, run by hand. |
 | `dist/`            | Build output from `vp pack`. Not committed.                                                                                                                 |
@@ -16,7 +18,7 @@ oxlint-plugin-complexity-hints is an Oxlint JS plugin, published as an ES module
 
 ## Plugin
 
-`src/index.ts` default-exports the Oxlint plugin `complexity`, which registers one rule per file in `src/rules/`. Today that is `cognitive-complexity` (`src/rules/cognitive-complexity.ts`). Oxlint loads the entry either from `dist/` or straight from source through Node's type stripping, which is why relative imports carry `.ts` extensions. The package has no runtime dependencies: `@oxlint/plugins` supplies types only, and `oxlint` is a peer dependency.
+`src/index.ts` default-exports the Oxlint plugin `complexity`, which registers one rule per file in `src/rules/`. Today that is `cognitive-complexity` (`src/rules/cognitive-complexity.ts`). Oxlint loads the entry either from `dist/` or straight from source through Node's type stripping, which is why relative imports carry `.ts` extensions. The package has no runtime dependencies: `@oxlint/plugins` supplies types only, and `oxlint` is a peer dependency. The published declaration types the default export with a small local interface, checked against `Plugin` with `satisfies`, so none of `@oxlint/plugins`' types are inlined into it.
 
 ## Preset
 
@@ -24,7 +26,7 @@ oxlint-plugin-complexity-hints is an Oxlint JS plugin, published as an ES module
 
 ## Scoped checker
 
-`src/checker/` is the `complexity-hints` command (ADR-0006), published as the package's `bin` from `dist/checker/cli.mjs`. It lists the lines a change touches with `git diff`, runs the project's own Oxlint on the changed files, and keeps the diagnostics the change is responsible for, reading each function's span and its fix's target from the rule's message. With `--claude-code-hook`, it runs as a Claude Code hook, taking the files from the hook's input. The rule knows nothing about it. Its behavior is in [`docs/specs/scoped-checker.md`](specs/scoped-checker.md), and its design in [`docs/designs/scoped-checker.md`](designs/scoped-checker.md).
+`src/checker/` is the `complexity-hints` command (ADR-0006), published as the package's `bin` from `dist/checker/cli.mjs`. It lists the lines a change touches with `git diff`, runs the project's own Oxlint on the changed files, and keeps the diagnostics the change is responsible for, reading each function's span and its fix's target from the rule's message, with a pattern built from the template in `src/message.ts` that the rule reports with. With `--claude-code-hook`, it runs as a Claude Code hook, taking the files from the hook's input. The rule knows nothing about it. Its behavior is in [`docs/specs/scoped-checker.md`](specs/scoped-checker.md), and its design in [`docs/designs/scoped-checker.md`](designs/scoped-checker.md).
 
 ## Scoring
 
@@ -35,6 +37,7 @@ The scoring rules are specified in [`docs/specs/scoring.md`](specs/scoring.md), 
 | `src/scoring.ts`                    | Which nodes are function units, which unit an increment belongs to and at what nesting level, how many `&&` runs a chain has, and which chains are JSX conditional rendering.                                            |
 | `src/report-location.ts`            | Which token a unit's diagnostic points at.                                                                                                                                                                               |
 | `src/script-block.ts`               | Where an embedded script block starts in its file, and moving the message's positions from the block to the file.                                                                                                        |
+| `src/message.ts`                    | The message template, and the pattern the checker reads it back with.                                                                                                                                                    |
 | `src/describe-function.ts`          | How the message names a unit.                                                                                                                                                                                            |
 | `src/contributors.ts`               | Grouping and ranking a unit's increments for the message.                                                                                                                                                                |
 | `src/guard-clause.ts`               | Which `if` can become a guard clause without skipping anything, and how many points that saves.                                                                                                                          |
