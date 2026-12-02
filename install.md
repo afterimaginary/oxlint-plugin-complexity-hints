@@ -51,7 +51,7 @@ Add `oxlint` to the same command if it isn't installed or is older than 1.83.0. 
 
 ## Turn on the rule
 
-You need to add the `recommended` preset to the config file the project already has, keeping everything else in it. The preset turns on `complexity/cognitive-complexity` at a max of 15, and Oxlint's `max-params` at 5. The README's [Configure](https://github.com/afterimaginary/oxlint-plugin-complexity-hints#configure) section shows each file:
+You need to add the `recommended` preset to the config file the project already has, keeping everything else in it. The preset turns on `complexity/cognitive-complexity` at a max of 15, and Oxlint's `max-params` at 5. The setup guide's [Configure](https://github.com/afterimaginary/oxlint-plugin-complexity-hints/blob/main/docs/setup.md#configure) section shows each file:
 
 - `.oxlintrc.json`: add `"./node_modules/oxlint-plugin-complexity-hints/recommended.json"` to `extends`.
 - `oxlint.config.ts`, or the `lint` block of `vite.config.ts`: import `recommended` from `oxlint-plugin-complexity-hints/recommended` and add it to `extends`.
@@ -107,7 +107,7 @@ You need to add these to the project's agent instructions: `CLAUDE.md`, or `AGEN
 
 ## Ask about a commit or CI gate
 
-Ask me whether to also run the checker before commits or in CI. If I want it, follow "Gate the commit too" in the README's [For agents](https://github.com/afterimaginary/oxlint-plugin-complexity-hints#for-agents) section. Use the project's existing pre-commit tool or CI workflow, and don't add a new one without asking.
+Ask me whether to also run the checker before commits or in CI. If I want it, follow "Gate the commit too" in the setup guide's [For agents](https://github.com/afterimaginary/oxlint-plugin-complexity-hints/blob/main/docs/setup.md#for-agents) section. Use the project's existing pre-commit tool or CI workflow, and don't add a new one without asking.
 
 ## Check it works
 

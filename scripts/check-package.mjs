@@ -9,6 +9,7 @@ const expected = [
 	"dist/checker/cli.mjs",
 	"dist/index.d.mts",
 	"dist/index.mjs",
+	"dist/message.mjs",
 	"dist/recommended.d.mts",
 	"dist/recommended.mjs",
 	"package.json",

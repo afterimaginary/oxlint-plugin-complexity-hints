@@ -4,7 +4,13 @@
 import { readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
-import { changedLines, repositoryRoot, resolveBase, SetupError } from "./changes.ts";
+import {
+	changedLines,
+	isUnchangedHead,
+	repositoryRoot,
+	resolveBase,
+	SetupError,
+} from "./changes.ts";
 import { hookFiles } from "./claude-code.ts";
 import { findOxlint, lint, type Diagnostic } from "./oxlint.ts";
 import { scopeFile } from "./scope.ts";
@@ -24,7 +30,8 @@ the diagnostics the change is responsible for.
                    tool call changed, read from the hook's input on stdin, and print to
                    stderr
 
-Exits 0 when nothing blocks, 1 when something does, and 2 when the check can't run. As a
+Exits 0 when nothing blocks, 1 when something does, and 2 when the check can't run,
+including when HEAD is the default base and nothing has changed. As a
 hook, exits 2 when something blocks, so Claude Code shows it to the agent, and 1 when the
 check can't run, so it shows the user an error without blocking the agent.`;
 
@@ -97,6 +104,19 @@ function line(diagnostic: Diagnostic, path: string, kind: string): string {
 	return `${path}:${line}:${column}: ${kind} ${diagnostic.code}: ${diagnostic.message}`;
 }
 
+/**
+ * On the default branch right after a commit, the default base is HEAD itself: passing
+ * silently would hide that there was nothing to check. A `--base` the user named stands,
+ * and a hook, which runs after every edit, passes.
+ */
+function requireChange(root: string, base: string, values: Options): void {
+	if (values.base === undefined && !values["claude-code-hook"] && isUnchangedHead(root, base)) {
+		throw new SetupError(
+			"HEAD is the merge base with the default branch and nothing has changed since, as on the default branch right after a commit, so there is no change to check; pass --base <ref> to compare against an earlier commit",
+		);
+	}
+}
+
 type Options = ReturnType<typeof options>["values"];
 
 /**
@@ -105,7 +125,8 @@ type Options = ReturnType<typeof options>["values"];
  */
 function check(values: Options, paths: string[], cwd: string, print: (line: string) => void) {
 	const root = repositoryRoot(cwd);
-	const changes = changedLines(root, resolveBase(root, values.base));
+	const base = resolveBase(root, values.base);
+	const changes = changedLines(root, base);
 	const wanted = paths.map((path) => inRepository(root, resolve(cwd, path)));
 
 	const files = [...changes.keys()].filter(
@@ -116,6 +137,8 @@ function check(values: Options, paths: string[], cwd: string, print: (line: stri
 	);
 
 	if (files.length === 0) {
+		requireChange(root, base, values);
+
 		return 0;
 	}
 

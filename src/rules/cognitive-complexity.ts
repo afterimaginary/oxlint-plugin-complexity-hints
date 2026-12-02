@@ -2,6 +2,7 @@ import type { ESTree, Rule, Visitor } from "@oxlint/plugins";
 import { describeContributors, rankContributors } from "../contributors.ts";
 import { describeFunction } from "../describe-function.ts";
 import { lines, suggestFix, type Strategy } from "../hint.ts";
+import { TOO_COMPLEX } from "../message.ts";
 import { reportLocation } from "../report-location.ts";
 import { scriptBlockStart, toFilePositions, type BlockStart } from "../script-block.ts";
 import {
@@ -41,9 +42,8 @@ export function createRule(strategy: Strategy = "guard if enough"): Rule {
 				description: "Limit the cognitive complexity of each function",
 			},
 			messages: {
-				// One line: see docs/specs/diagnostics.md.
-				tooComplex:
-					"{{label}} at {{lines}} has cognitive complexity {{total}}, over the max of {{max}}; main contributors: {{contributors}}; fix: {{fix}}.",
+				// One line, which the checker reads back: see src/message.ts.
+				tooComplex: TOO_COMPLEX,
 			},
 			schema: [
 				{

@@ -73,6 +73,14 @@ export function resolveBase(root: string, ref = defaultBranch(root)): string {
 	return stdout.trim();
 }
 
+/** Whether `base` is HEAD itself and the working tree matches it, untracked files included. */
+export function isUnchangedHead(root: string, base: string): boolean {
+	return (
+		git(root, ["rev-parse", "HEAD"], "read HEAD").trim() === base &&
+		git(root, ["status", "--porcelain"], "read the working tree's status") === ""
+	);
+}
+
 // Pinned against user config that changes the output: prefixes, relative paths, renames
 // and the quoting of non-ASCII paths. Renames are followed, so a moved file counts only
 // for the lines that changed in it.

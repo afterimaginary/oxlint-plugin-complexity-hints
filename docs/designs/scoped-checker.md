@@ -7,7 +7,7 @@ How `complexity-hints` works. What it does is specified in [`docs/specs/scoped-c
 `src/checker/cli.ts` is the bin. For one run it:
 
 1. finds the repository root and the base, and lists the changed lines (`changes.ts`);
-2. keeps the changed files Oxlint lints, narrowed to the paths given, if any, and stops if none are left;
+2. keeps the changed files Oxlint lints, narrowed to the paths given, if any, and stops if none are left, as a setup error when no `--base` was given, it isn't run as a hook, and the base is `HEAD` with a clean working tree;
 3. finds and runs the project's Oxlint on them for its JSON report (`oxlint.ts`);
 4. sorts each file's diagnostics into blocks and notes (`scope.ts`);
 5. prints them and exits with the result.
@@ -35,7 +35,7 @@ Every module uses Node built-ins only, so the package keeps no runtime dependenc
 
 ## Sorting diagnostics (`scope.ts`)
 
-- **`cognitive-complexity`** is recognized by its message, not its code, so a plugin alias works. `parseMessage` reads the function's span from the last `at line(s) …` before the stable `has cognitive complexity N, over the max of M`, since the label before it is free text, and the target from the first position in the fix. Every fix wording names its target first, and `tests/checker.test.ts` pins each one. The fallback's wordings start `split` or `replace` and target the whole function.
+- **`cognitive-complexity`** is recognized by its message, not its code, so a plugin alias works. `parseMessage` matches the message with `TOO_COMPLEX_PATTERN`, which `src/message.ts` builds from the same template the rule reports with. It reads the function's span from the last `at line(s) …` before the stable `has cognitive complexity N, over the max of M`, since the label before it is free text, and the target from the first position in the fix. Every fix wording names its target first, and `tests/checker.test.ts` pins each one. The fallback's wordings start `split` or `replace` and target the whole function.
 - **Nested functions.** A function's own lines drop the lines strictly inside other reported functions within its span, other than those with the same span. A nested function's first and last lines stay, since they usually hold the outer function's code too, such as the call the nested function is passed to.
 - **`max-params`** is recognized by its code ending `(max-params)`. Its label spans the parameter list, and its last line comes from the label's offset and length, which count UTF-8 bytes, so the file is read as a `Buffer`.
 - A diagnostic at `warn` that would block becomes a note.
@@ -43,6 +43,6 @@ Every module uses Node built-ins only, so the package keeps no runtime dependenc
 ## Limits
 
 - One Oxlint install and one config, found from the current directory, lint every changed file. In a monorepo, files of another package are linted with this package's config. Running from that package, or `--oxlint`, is the way around it.
-- The checker reads the rule's message, so a change to the wording of the span or of a fix's target has to change `scope.ts` too. The message tests in `tests/checker.test.ts` fail when they drift apart.
+- The checker reads the rule's message. The template and its pattern are defined once in `src/message.ts`, so rewording the template carries over; a new placeholder needs a pattern there, and a change to how a fix words its target has to change `scope.ts` too. The message tests in `tests/checker.test.ts` fail when they drift apart.
 - Submodules aren't followed: the parent repository's diff shows a submodule as one entry.
 - The change is everything in the working tree since the base, whoever made it. Agents editing one checkout at once each see the others' edits as part of the change, so one can be blocked by another's work, or catch it mid-edit. Give each parallel agent its own worktree; the commit or CI gate then checks the combined change.
