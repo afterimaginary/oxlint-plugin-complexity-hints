@@ -18,10 +18,15 @@ const root = join(import.meta.dirname, "..");
 const cli = join(root, "src/checker/cli.ts");
 const oxlint = join(root, "node_modules/.bin/oxlint");
 
-// Git without the user's own config, which could sign commits or change diff output; and
-// `VP_VERSION` as `vp run` sets it, which a plain `oxlint` must not see.
+// Git without the user's own config, which could sign commits or change diff output, or
+// the repository variables a git hook sets, which would point every test repository at
+// this one; and `VP_VERSION` as `vp run` sets it, which a plain `oxlint` must not see.
 const env = {
-	...process.env,
+	...Object.fromEntries(
+		Object.entries(process.env).filter(
+			([key]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|PREFIX|COMMON_DIR)$/.test(key),
+		),
+	),
 	GIT_CONFIG_GLOBAL: "/dev/null",
 	GIT_CONFIG_NOSYSTEM: "1",
 	VP_VERSION: "0.0.0",
