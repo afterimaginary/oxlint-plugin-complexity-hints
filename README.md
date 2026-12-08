@@ -94,7 +94,7 @@ This repository runs its own checker from source as its agent hook ([`.claude/se
 
 - **The hints keep their promise.** On ESLint, Prettier, Vite and Excalidraw, each of the 318 fixes that states a score was applied mechanically, and every one reached exactly that score ([hint evaluation](docs/evaluation/hints.md)).
 - **Following them reaches the max.** Applying the hints one at a time brings 301 of the 319 over-max functions in those codebases to the max; for the rest, the hint ends at a general direction ([simulation](docs/evaluation/strategies.md)).
-- **In a pilot, agents made smaller changes with them.** Asked to fix 44 over-max ESLint functions, once under this rule's message and once under a bare score, Claude Sonnet 5.5 succeeded in all 88 runs, so success doesn't tell the two apart; with this rule's message its changes were about a tenth smaller. That is a direction from one run per function, not an effect size, and the run records aren't published, so it can't be checked from this repository ([agent pilot](docs/evaluation/agent-pilot.md)). A benchmark that can separate the messages is [#53](https://github.com/afterimaginary/oxlint-plugin-complexity-hints/issues/53).
+- **In a pilot, agents made smaller changes with them.** Asked to fix 44 over-max ESLint functions, once under this rule's message as it shipped then and once under a bare score, Claude Sonnet 5.5 succeeded in all 88 runs, so success doesn't tell the two apart; with this rule's message its changes were about a tenth smaller. That is a direction from one run per function, not an effect size, and the run records aren't published, so it can't be checked from this repository ([agent pilot](docs/evaluation/agent-pilot.md)). A benchmark that can separate the messages is [#53](https://github.com/afterimaginary/oxlint-plugin-complexity-hints/issues/53).
 
 ## Why
 
@@ -112,7 +112,7 @@ Oxlint gives a plugin's diagnostic one line: no help text, no docs URL. A bare "
 
 ## How this was built
 
-Coding agents (Claude Code) wrote most of the code and tests, working through a roadmap of [issues](https://github.com/afterimaginary/oxlint-plugin-complexity-hints/issues?q=is%3Aissue) one pull request at a time; their commits name the agent as co-author. The maintainer wrote the brief and made the design decisions, recorded as [ADRs](docs/decisions/); read the plans, the review agents' findings and the riskier code; and stepped in on anything hard to undo. Most pull requests record a review by a separate agent and what was done about its findings, the maintainer merged every one, and each npm release waits for a maintainer's 2FA approval.
+Coding agents in Claude Code wrote most of the code and tests, working through a roadmap of [issues](https://github.com/afterimaginary/oxlint-plugin-complexity-hints/issues?q=is%3Aissue) one pull request at a time; their commits carry Claude as co-author. The maintainer set the brief and the design decisions, read the plans, the review agents' findings and the riskier code, and stepped in on anything hard to undo. Most pull requests record a review by a separate agent and what was done about its findings, the maintainer merged every one, and since 0.1.0 each npm release has waited for a maintainer's 2FA approval.
 
 ## Development
 
