@@ -1,0 +1,46 @@
+diff --git a/src/shipping.js b/src/shipping.js
+--- a/src/shipping.js
++++ b/src/shipping.js
+@@ -3,19 +3,7 @@ export function shippingCost(order, rates) {
+ 
+ 	for (const item of order.items) {
+ 		if (item.shippable) {
+-			if (item.weight > rates.heavyLimit && !order.freeShipping) {
+-				total += rates.heavy;
+-			} else if (item.fragile) {
+-				total += rates.fragile;
+-			} else {
+-				total += rates.standard;
+-			}
+-
+-			for (const extra of item.extras) {
+-				if (extra.insured && extra.value > rates.insuranceFloor) {
+-					total += extra.value * rates.insurance;
+-				}
+-			}
++			total = addItemCost(total, item, order, rates);
+ 		}
+ 	}
+ 
+@@ -25,3 +13,21 @@ export function shippingCost(order, rates) {
+ 
+ 	return total;
+ }
++
++function addItemCost(total, item, order, rates) {
++	if (item.weight > rates.heavyLimit && !order.freeShipping) {
++		total += rates.heavy;
++	} else if (item.fragile) {
++		total += rates.fragile;
++	} else {
++		total += rates.standard;
++	}
++
++	for (const extra of item.extras) {
++		if (extra.insured && extra.value > rates.insuranceFloor) {
++			total += extra.value * rates.insurance;
++		}
++	}
++
++	return total;
++}
